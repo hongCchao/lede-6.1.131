@@ -146,8 +146,9 @@
 
 		phy-connection-type = "2500base-x";
 
-		nvmem-cells = <&macaddr_factory_4 (-1)>;
+		nvmem-cells = <&macaddr_factory_4>;
 		nvmem-cell-names = "mac-address";
+		mac-address-increment = <(-1)>;
 
 		fixed-link {
 			speed = <2500>;
@@ -228,7 +229,7 @@
 
 		mediatek,bmt-v2;
 		mediatek,bmt-table-size = <0x1000>;
-		mediatek,bmt-remap-range = <0x0 0x6c0000>;
+		mediatek,bmt-remap-range = <0x0 0xcc0000>;
 
 		partitions {
 			compatible = "fixed-partitions";
@@ -266,18 +267,13 @@
 			factory: partition@1c0000 {
 				label = "factory";
 				reg = <0x1c0000 0x80000>;
-				read-only;
 
-				nvmem-layout {
-					compatible = "fixed-layout";
-					#address-cells = <1>;
-					#size-cells = <1>;
+				compatible = "nvmem-cells";
+				#address-cells = <1>;
+				#size-cells = <1>;
 
-					macaddr_factory_4: macaddr@4 {
-						compatible = "mac-base";
-						reg = <0x4 0x6>;
-						#nvmem-cell-cells = <1>;
-					};
+				macaddr_factory_4: macaddr@4 {
+					reg = <0x4 0x6>;
 				};
 			};
 
@@ -298,7 +294,7 @@
 			 */
 			partition@2c0000 {
 				label = "kernel";
-				reg = <0x2c0000 0x600000>;
+				reg = <0x2c0000 0xa00000>;
 			};
 
 			/* ubi partition is the result of squashing
@@ -308,9 +304,9 @@
 			 * - overlay
 			 * - obr
 			 */
-			partition@8c0000 {
+			partition@cc0000 {
 				label = "ubi";
-				reg = <0x8c0000 0x6d00000>;
+				reg = <0xcc0000 0x6000000>;
 			};
 		};
 	};
